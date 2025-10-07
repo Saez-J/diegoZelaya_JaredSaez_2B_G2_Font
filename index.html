@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+    <title>Final Boss</title>
+</head>
+
+<body>
+    <!--NAVBAR-->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Final Boss</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <h3>Premios</h3>
+
+        <div class="table table-hover d-flex justify-content-center align-items-center Tabla" id="itemsTable">
+            <table class="tablePremios" id="Tabla">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID premio</th>
+                        <th>Pelicula</th>
+                        <th>Premio</th>
+                        <th>Categoria</th>
+                        <th>Año</th>
+                        <th>Resultado</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal" id="AbrirModal">
+                                Agregar
+                            </button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <dialog class="modal" id="modalPremios">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="lblModal">Nuevo Premio!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                </div>
+            </div>
+        </dialog>
+
+
+        <form id="premioForm">
+            <input type="hidden" id="premioId" />
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="nombrePelicula" class="form-label">Pelicula <span style="color: red">*</span></label>
+                    <select name="Peliculas" id="nombrePelicula" required></select>
+                </div>
+                <div class="mb-3">
+                    <label for="nombrePremio" class="form-label">Premio <span style="color: red">*</span></label>
+                    <textarea type="text" class="form-control" id="nombrePelicula" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="categoria" class="form-label">categoria <span style="color: red">*</span></label>
+                    <input type="number" min="0" step="1" class="form-control" id="categoria" required />
+                </div>
+                <div class="mb-3">
+                    <label for="anoPremio" class="form-label">Año <span style="color: red">*</span></label>
+                    <input type="date" step="0.01" class="form-control" id="anoPremio" required />
+                </div>
+                <div class="mb-3">
+                    <label for="fechaRegistro" class="form-label">Fecha de Registro <span
+                            style="color: red">*</span></label>
+                    <input type="date" id="fechaRegistro" class="form-control" required />
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCerrarModal">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary" id="btnGuardarModal">
+                    Guardar
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script type="module" src="js/controller/PremiosController.js"></script>
+</body>
+
+</html>
